@@ -1,10 +1,16 @@
 import string
 import itertools
 
-def capitalise(password):                
+def capitalise(password):
+    if not password:
+        return []
+                
     return [password[0].upper() + password[1:]]
 
 def add_numbers(password):
+    if not password:
+        return []
+        
     return [password + str(n) for n in range(100)]
 
 def add_symbols(password):
@@ -14,6 +20,9 @@ def up_and_down(password):
     return [password.upper(), password.lower()]
 
 def symbol_replace(password):
+    if not password:
+        return []
+    
     to_replace = {
     'a': ['4', '@', '/-\\', '^', 'α'],
     'b': ['8', '13', '|3', 'ß', '6'],
